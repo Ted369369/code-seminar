@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AlgoPilot 是給初學者的程式、資料結構與演算法互動學習網站。" />
+  <title>AlgoPilot | 程式學習實驗室</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#lab" aria-label="AlgoPilot 首頁">
+      <span class="brand-mark"><i data-lucide="braces"></i></span>
+      <span>AlgoPilot</span>
+    </a>
+
+    <nav class="site-nav" aria-label="主要導覽">
+      <a href="#lab">動畫演示</a>
+      <a href="#courses">學習路線</a>
+      <a href="#contact">課程諮詢</a>
+      <a href="https://discord.gg/48Y8pCvw" target="_blank" rel="noreferrer">Discord</a>
+    </nav>
+
+    <a class="header-action" href="https://discord.gg/48Y8pCvw" target="_blank" rel="noreferrer">
+      <i data-lucide="message-circle"></i>
+      <span>加入社群</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="lab-shell" id="lab" aria-labelledby="lab-title">
+      <div class="lab-heading">
+        <div>
+          <p class="eyebrow">Data Structures & Algorithms</p>
+          <h1 id="lab-title">把資料結構與演算法變成看得懂的動畫</h1>
+          <p class="lead">
+            從交換、推入、取出、搜尋到圖形走訪，每一步都同步呈現資料狀態、複雜度與偽代碼。
+          </p>
+        </div>
+
+        <div class="metric-strip" aria-label="網站特色數據">
+          <div>
+            <strong>5</strong>
+            <span>互動主題</span>
+          </div>
+          <div>
+            <strong>0</strong>
+            <span>安裝成本</span>
+          </div>
+          <div>
+            <strong>1:1</strong>
+            <span>諮詢入口</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <aside class="track-panel" aria-label="動畫主題">
+          <div class="panel-title">
+            <i data-lucide="map"></i>
+            <h2>主題選單</h2>
+          </div>
+
+          <button class="lesson-tab is-active" type="button" data-topic="bubble">
+            <i data-lucide="bar-chart-3"></i>
+            <span>
+              <strong>排序 Sorting</strong>
+              <small>比較、交換、穩定思考</small>
+            </span>
+          </button>
+
+          <button class="lesson-tab" type="button" data-topic="stack">
+            <i data-lucide="layers-3"></i>
+            <span>
+              <strong>堆疊 Stack</strong>
+              <small>LIFO 與呼叫堆疊</small>
+            </span>
+          </button>
+
+          <button class="lesson-tab" type="button" data-topic="queue">
+            <i data-lucide="list-end"></i>
+            <span>
+              <strong>佇列 Queue</strong>
+              <small>FIFO 與任務排程</small>
+            </span>
+          </button>
+
+          <button class="lesson-tab" type="button" data-topic="binary">
+            <i data-lucide="search"></i>
+            <span>
+              <strong>二分搜尋</strong>
+              <small>把範圍一半一半縮小</small>
+            </span>
+          </button>
+
+          <button class="lesson-tab" type="button" data-topic="bfs">
+            <i data-lucide="network"></i>
+            <span>
+              <strong>圖形 BFS</strong>
+              <small>最短層級與拜訪順序</small>
+            </span>
+          </button>
+        </aside>
+
+        <section class="visual-panel" aria-labelledby="topic-title">
+          <div class="visual-topline">
+            <div>
+              <p id="topic-label" class="topic-label">排序 Sorting</p>
+              <h2 id="topic-title">Bubble Sort 視覺化</h2>
+            </div>
+            <span id="complexity-badge" class="complexity-badge">O(n²)</span>
+          </div>
+
+          <div class="visualization" id="visualization" aria-live="polite"></div>
+
+          <div class="step-copy">
+            <span id="step-counter">Step 1 / 1</span>
+            <p id="step-message">準備動畫資料。</p>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <span id="progress-fill"></span>
+          </div>
+
+          <div class="control-bar" aria-label="動畫控制">
+            <button id="reset-btn" class="icon-button" type="button" title="重置" aria-label="重置動畫">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+            <button id="play-btn" class="primary-icon-button" type="button" title="播放" aria-label="播放動畫">
+              <i data-lucide="play"></i>
+              <span>播放</span>
+            </button>
+            <button id="step-btn" class="icon-button" type="button" title="下一步" aria-label="下一步">
+              <i data-lucide="skip-forward"></i>
+            </button>
+            <label class="speed-control" for="speed-range">
+              <i data-lucide="gauge"></i>
+              <span>速度</span>
+              <input id="speed-range" type="range" min="1" max="5" value="3" />
+            </label>
+          </div>
+        </section>
+
+        <aside class="concept-panel" aria-label="本節重點">
+          <div class="panel-title">
+            <i data-lucide="lightbulb"></i>
+            <h2>本節重點</h2>
+          </div>
+
+          <p id="concept-text" class="concept-text"></p>
+
+          <dl class="concept-stats">
+            <div>
+              <dt>時間</dt>
+              <dd id="time-complexity">O(n²)</dd>
+            </div>
+            <div>
+              <dt>空間</dt>
+              <dd id="space-complexity">O(1)</dd>
+            </div>
+          </dl>
+
+          <div class="pseudo-block">
+            <div class="pseudo-title">
+              <i data-lucide="code-2"></i>
+              <span>偽代碼</span>
+            </div>
+            <pre><code id="pseudo-code"></code></pre>
+          </div>
+
+          <a class="discord-link" href="https://discord.gg/48Y8pCvw" target="_blank" rel="noreferrer">
+            <i data-lucide="message-square"></i>
+            <span>
+              <strong>Discord 學習社群</strong>
+              <small>討論題目、作品與面試練習</small>
+            </span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="course-band" id="courses" aria-labelledby="courses-title">
+      <div class="section-copy">
+        <p class="eyebrow">Learning Path</p>
+        <h2 id="courses-title">從入門語法到演算法面試的完整路線</h2>
+        <p>每個單元都能搭配動畫、練習題與社群討論，把「看懂」推進到「能自己寫出來」。</p>
+      </div>
+
+      <div class="module-grid">
+        <article class="module-card">
+          <i data-lucide="blocks"></i>
+          <h3>基礎資料結構</h3>
+          <p>陣列、物件、Set、Map 與記憶體模型。</p>
+        </article>
+        <article class="module-card">
+          <i data-lucide="list-tree"></i>
+          <h3>線性結構</h3>
+          <p>Linked List、Stack、Queue 與雙端佇列。</p>
+        </article>
+        <article class="module-card">
+          <i data-lucide="git-branch"></i>
+          <h3>樹與圖</h3>
+          <p>Tree Traversal、Heap、BFS、DFS 與最短路徑。</p>
+        </article>
+        <article class="module-card">
+          <i data-lucide="arrow-up-down"></i>
+          <h3>排序與搜尋</h3>
+          <p>Bubble、Merge、Quick、Binary Search 與 Big-O。</p>
+        </article>
+        <article class="module-card">
+          <i data-lucide="brain"></i>
+          <h3>解題模式</h3>
+          <p>Two Pointers、Sliding Window、Recursion 與 DP。</p>
+        </article>
+        <article class="module-card">
+          <i data-lucide="briefcase-business"></i>
+          <h3>作品與面試</h3>
+          <p>履歷專案、白板表達、題目拆解與模擬面試。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <p class="eyebrow">Start Learning</p>
+        <h2 id="contact-title">留下聯絡資訊，取得課程建議</h2>
+        <p>我們會依照目前程度、目標與可投入時間，整理適合的學習路線。</p>
+      </div>
+
+      <form class="lead-form" id="lead-form">
+        <div class="form-row">
+          <label for="name">姓名</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="form-row">
+          <label for="phone">電話號碼</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+
+        <div class="form-row">
+          <label for="interest">想加強的方向</label>
+          <select id="interest" name="interest">
+            <option value="資料結構與演算法">資料結構與演算法</option>
+            <option value="前端作品集">前端作品集</option>
+            <option value="面試準備">面試準備</option>
+            <option value="從零開始">從零開始</option>
+          </select>
+        </div>
+
+        <button class="submit-button" type="submit">
+          <i data-lucide="send"></i>
+          <span>送出諮詢</span>
+        </button>
+
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 AlgoPilot Learning Lab</span>
+    <a href="https://discord.gg/48Y8pCvw" target="_blank" rel="noreferrer">Discord: https://discord.gg/48Y8pCvw</a>
+  </footer>
+</body>
+</html>
